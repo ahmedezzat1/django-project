@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}Edit Project{% else %}Create Project{% endif %}{% endblock %}
+
+{% block content %}
+    <h2>{% if object %}Edit "{{ object.title }}"{% else %}Create a New Project{% endif %}</h2>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">{% if object %}Save Changes{% else %}Create Project{% endif %}</button>
+    </form>
+{% endblock %}
